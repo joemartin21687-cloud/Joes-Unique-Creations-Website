@@ -46,24 +46,25 @@
     if (!link) return;
     let url;
     try { url = new URL(link.href, location.href); } catch { return; }
+    const offer = link.dataset.offer || 'general';
     let action;
     if (url.protocol === 'sms:') action = 'click_to_text';
     else if (url.protocol === 'tel:') action = 'click_to_call';
     else if (url.hostname === 'form.jotform.com' && url.pathname === '/262881102440045') {
       action = 'price_inquiry_start';
-      try { sessionStorage.setItem('joe_lead_started', JSON.stringify({ source: 'price_inquiry', at: Date.now() })); } catch {}
+      try { sessionStorage.setItem('joe_lead_started', JSON.stringify({ source: 'price_inquiry', at: Date.now(), inquiryPage: location.pathname, offer })); } catch {}
     }
     else if (url.protocol === 'mailto:') action = 'email_click';
     else if (url.hostname === 'g.page' && url.pathname.endsWith('/review')) action = 'review_click';
     else if (url.origin === location.origin && /\/(custom-christmas-gifts|holiday-gift-pricing|personalized-christmas-ornaments|personalized-photo-christmas-gifts|business-teacher-christmas-gifts)\.html$/.test(url.pathname)) action = 'gift_browse';
     else if (url.hostname === 'form.jotform.com' && url.pathname === '/262671738814062') {
       action = 'order_start';
-      try { sessionStorage.setItem('joe_lead_started', JSON.stringify({ source: 'order_request', at: Date.now() })); } catch {}
+      try { sessionStorage.setItem('joe_lead_started', JSON.stringify({ source: 'order_request', at: Date.now(), inquiryPage: location.pathname, offer })); } catch {}
     }
     if (action) gtag('event', action, {
       page_path: location.pathname,
       event_category: 'contact',
-      offer_name: link.dataset.offer || 'general',
+      offer_name: offer,
       contact_placement: link.dataset.contactPlacement || (link.closest('header') ? 'navigation' : link.closest('footer') ? 'footer' : link.classList.contains('floating-call-btn') ? 'floating' : 'page'),
       transport_type: 'beacon'
     });
@@ -77,7 +78,12 @@
       const started = pending?.at || oldStarted;
       const source = pending?.source || 'order_request';
       if (started && Date.now() >= started && Date.now() - started < 86400000) {
-        gtag('event', 'generate_lead', { lead_source: source, page_path: '/thank-you.html' });
+        gtag('event', 'generate_lead', {
+          lead_source: source,
+          page_path: '/thank-you.html',
+          inquiry_page: pending?.inquiryPage,
+          offer_name: pending?.offer || 'general'
+        });
         sessionStorage.removeItem('joe_lead_started');
         sessionStorage.removeItem('joe_order_started');
       }
