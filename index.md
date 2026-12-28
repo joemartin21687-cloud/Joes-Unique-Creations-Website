@@ -10,6 +10,10 @@ Call or text Joe at 610-368-0865 from 8 AM to 7 PM daily, or [request a price](h
 
 Qualifying same-day orders of up to 12 standard T-shirts may be available when ordered by 10 AM, subject to stock, approved artwork and production capacity. Gildan Hammer items must be ordered and are unavailable for same-day printing.
 
+## Featured gift: custom photo slate stones
+
+Personalized coated photo slates start at $25 for a standard approximately 5 × 7 inch slate with basic personalization, before applicable tax and shipping. Upload a photo and request a price; Joe confirms size, stock, timing and price. [Custom photo slate details](https://joesuniquecreationspa.com/custom-photo-slates.html).
+
 ## Products and prices
 
 - [Custom T-shirts in Glenside](https://joesuniquecreationspa.com/custom-t-shirts-glenside-pa.html)
